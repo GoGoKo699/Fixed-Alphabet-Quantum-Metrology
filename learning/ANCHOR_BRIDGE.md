@@ -25,7 +25,7 @@ The selected sections are sufficient as an entry. Below, the unknown phase is de
 | Review notation or concept | Present setting |
 |---|---|
 | Phase parameter $`\varphi`$ | The same unknown phase; a known fixed interval avoids wrapping indistinguishable endpoints. |
-| Two-mode number states and relative arm phases | The two eigenstates of a qubit undergoing $`U_\varphi=\operatorname{diag}(1,e^{i\varphi})`$. |
+| Two-mode number states and relative arm phases | The two eigenstates of a qubit undergoing $`U_\varphi=\mathrm{diag}(1,e^{i\varphi})`$. |
 | A fixed $`N`$-photon phase resource or a paid multipass protocol | The maximum $`n`$ phase calls per block; unused calls, if needed, may act on an eigenstate without supplying information. |
 | POVM outcome and probability | A label y and its Born probability $`q_y(\varphi)`$. No extra setting or selection record is provided. |
 | Repeated independent measurements | $`R`$ independently prepared copies of the identical block, producing $`R`$ labels. The repetition count is separate from the calls within a block. |

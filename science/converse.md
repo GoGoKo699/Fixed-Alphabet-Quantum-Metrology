@@ -29,16 +29,16 @@ q_y(\varphi)=\|g_y(\varphi)\|^2,\qquad h_y(\varphi)=\sqrt{q_y(\varphi)}=\|g_y(\v
 The square-root likelihood vector $`h(\varphi)=(h_1,\ldots,h_K)`$ belongs to the positive orthant of the unit sphere in $`\mathbb R^K`$. Because $`\sqrt{E_y}`$ is a contraction, $`\|g_y'\|\le n`$ and $`\|g_y''\|\le n^2`$. In particular, each $`h_y`$ is Lipschitz and absolutely continuous. At every differentiability point with $`g_y\ne0`$,
 
 ```math
-h_y'=\operatorname{Re}\langle g_y/\|g_y\|,g_y'\rangle.
+h_y'=\mathrm{Re}\langle g_y/\|g_y\|,g_y'\rangle.
 ```
 
 At a differentiability point where $`g_y=0`$, the derivative of $`h_y`$ is zero because it is a local minimum. No derivative at an actual cusp is needed below.
 
-The following one-sided excursion observation is important. Suppose at some differentiability point $`t\in I`$ we have $`|h_y'(t)|\ge\lambda n`$ for a fixed $`\lambda>0`$. Then $`g_y(t)\ne0`$. Let $`u=g_y(t)/\|g_y(t)\|`$, and take the step $`s=\operatorname{sgn}(h_y'(t))\,\beta/n`$, for $`0<\beta\le\lambda`$, with the segment kept in $`I`$. Taylor's theorem with the second-derivative bound yields
+The following one-sided excursion observation is important. Suppose at some differentiability point $`t\in I`$ we have $`|h_y'(t)|\ge\lambda n`$ for a fixed $`\lambda>0`$. Then $`g_y(t)\ne0`$. Let $`u=g_y(t)/\|g_y(t)\|`$, and take the step $`s=\mathrm{sgn}(h_y'(t))\,\beta/n`$, for $`0<\beta\le\lambda`$, with the segment kept in $`I`$. Taylor's theorem with the second-derivative bound yields
 
 ```math
 \begin{aligned}
-h_y(t+s)&\ge\operatorname{Re}\langle u,g_y(t+s)\rangle\\
+h_y(t+s)&\ge\mathrm{Re}\langle u,g_y(t+s)\rangle\\
 &\ge h_y(t)+|h_y'(t)|\,\beta/n-\tfrac12 n^2(\beta/n)^2\\
 &\ge h_y(t)+\lambda\beta/2.
 \end{aligned}

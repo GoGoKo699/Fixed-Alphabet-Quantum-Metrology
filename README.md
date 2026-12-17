@@ -11,7 +11,7 @@ Consider an unknown phase on a fixed compact interval inside $`(0,\pi)`$. Each i
 For fixed $`K\ge 3`$, the necessary and sufficient repetition order for achieving worst-case squared phase error of order $`1/(n^2R)`$ is
 
 ```math
-\boxed{R\asymp n^{2/(K-2)}\log n.}
+\boxed{R_{\mathrm{threshold}}\asymp n^{2/(K-2)}\log n.}
 ```
 
 | Retained labels $`K`$ | Repetitions required for block-enhanced global precision |

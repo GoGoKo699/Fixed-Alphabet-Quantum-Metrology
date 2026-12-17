@@ -109,11 +109,11 @@ The same POVM is used on every shot. Its affine map from the d-dimensional curve
 
 No difficult collective POVM compiler is needed. Expand $`A_i=\sum_s c_{is}P_{is}`$ with Pauli strings $`P_{is}`$, and set $`L_i=\sum_s|c_{is}|\leq B_d`$. The following fixed, private random choice implements exactly the displayed effects:
 
-1. With probability $`2\lambda |c_{is}|`$ choose term (i,s), measure its signed Pauli observable $`\operatorname{sgn}(c_{is})P_{is}`$, emit i on sign +1 and K on sign -1.
+1. With probability $`2\lambda |c_{is}|`$ choose term (i,s), measure its signed Pauli observable $`\mathrm{sgn}(c_{is})P_{is}`$, emit i on sign +1 and K on sign -1.
 2. With probability $`1/K-\lambda L_i`$ emit label i directly, for each $`i\leq d`$.
 3. With probability $`1/K-\lambda\sum_iL_i`$ emit label K directly.
 
-All these probabilities are nonnegative and sum to 1. The contribution of the term branches to the probability of i is $`\lambda L_i+\lambda \langle A_i\rangle`$, so the direct labels supply the correct baseline. The common fallback label is K, not a discarded trial. The random choice and signs are erased from the delivered record. These rational probabilities can be sampled using fair private bits (exact variable-time sampling, or finite accuracy if desired); such classical implementation costs depend only on the fixed K. No measurement basis or setting identifier is returned.
+All these probabilities are nonnegative and sum to 1. The contribution of the term branches to the probability of i is $`\lambda L_i+\lambda \langle A_i\rangle`$, so the direct labels supply the correct baseline. The common fallback label is K, not a discarded trial. The random choice and signs are erased from the delivered record. These rational probabilities can be sampled using fair private bits (exact variable-time sampling); such classical implementation costs depend only on the fixed K. No measurement basis or setting identifier is returned.
 
 For a GHZ block, logical X is the product of physical X operators; logical Y can use Y on one constituent and X on the others. Both preserve the logical code subspace. A signed Pauli-string measurement is therefore realized by single-qubit Pauli measurements and multiplication of their classical signs. Internal signs may be recorded transiently, but only the single K-ary label is delivered.
 
