@@ -1,0 +1,14 @@
+# Fixed-Alphabet Quantum Metrology
+
+> Quantum phase estimation under a fixed retained categorical alphabet and repeated independently reset identical shots. Sharp global minimax repetition threshold: for fixed K >= 3, achieving MSE order 1/(n^2 R) needs and admits R of order n^(2/(K-2)) log n; for K=2 risk is order 1/R.
+
+## Scientific source
+- [Model and theorem](science/model.md): fixed compact interval, complete record, query resource and precise constants/regime.
+- [Converse](science/converse.md): two-point testing, query-limited motion, Hellinger sphere packing; no probability floor or uniform Fisher information assumption.
+- [Construction](science/construction.md): nested multiscale likelihood embedding, quantum POVM, estimator and matching achievable threshold.
+- [Interpretation](science/interpretation.md): local-vs-global distinction and restrictions.
+- [Related work](references/RELATED_WORK.md): inherited methods and closest results.
+- [Verification](verification/README.md): finite-instance reproducibility, not a numerical proof of the asymptotic bound.
+- [Learning route](learning/README.md), [30 milestones](learning/MILESTONES.md), [anchor bridge](learning/ANCHOR_BRIDGE.md): educational source, conceptual map and worked example.
+
+Do not conflate the block-enhanced target 1/(n^2 R) with total coherent error 1/(nR)^2, or apply the threshold to known varying/adaptive shot settings, persistent memory, growing K or a full periodic circle.
