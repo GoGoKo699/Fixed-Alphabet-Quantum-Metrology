@@ -34,7 +34,7 @@ h_y'=\mathrm{Re}\langle g_y/\|g_y\|,g_y'\rangle.
 
 At a differentiability point where $`g_y=0`$, the derivative of $`h_y`$ is zero because it is a local minimum. No derivative at an actual cusp is needed below.
 
-The following one-sided excursion observation is important. Suppose at some differentiability point $`t\in I`$ we have $`|h_y'(t)|\ge\lambda n`$ for a fixed $`\lambda>0`$. Then $`g_y(t)\ne0`$. Let $`u=g_y(t)/\|g_y(t)\|`$, and take the step $`s=\mathrm{sgn}(h_y'(t))\,\beta/n`$, for $`0<\beta\le\lambda`$, with the segment kept in $`I`$. Taylor's theorem with the second-derivative bound yields
+The following one-sided excursion observation is important. Suppose at some differentiability point $`t\in I`$ we have $`|h_y'(t)|\ge\lambda n`$ for a fixed $`\lambda>0`$. Then $`g_y(t)\ne0`$. Let $`u=g_y(t)/\|g_y(t)\|`$, and take the step $`s=\mathrm{sgn}(h_y'(t))\,\beta/n`$, for $`0\lt \beta\le\lambda`$, with the segment kept in $`I`$. Taylor's theorem with the second-derivative bound yields
 
 ```math
 \begin{aligned}
@@ -82,7 +82,7 @@ This first distance bound holds for any fixed categorical experiment; it does no
 
 ## 3. Ordinary categorical packing
 
-Write $`d=K-1`$. The sphere $`S^{K-1}`$ has dimension $`d`$. For any chord radius $`0<\epsilon\le1`$, each chord ball on the sphere has surface measure at least $`c_d\epsilon^d`$ (use the spherical cap with angular radius $`2\arcsin(\epsilon/2)`$). Balls of suitably small radius centered at mutually separated points are disjoint. Packing the entire sphere, rather than only its positive orthant, is valid at every boundary point.
+Write $`d=K-1`$. The sphere $`S^{K-1}`$ has dimension $`d`$. For any chord radius $`0\lt \epsilon\le1`$, each chord ball on the sphere has surface measure at least $`c_d\epsilon^d`$ (use the spherical cap with angular radius $`2\arcsin(\epsilon/2)`$). Balls of suitably small radius centered at mutually separated points are disjoint. Packing the entire sphere, rather than only its positive orthant, is valid at every boundary point.
 
 Take a phase grid with spacing $`B/(n\sqrt R)`$ on $`I`$. It has order $`n\sqrt R`$ points for large $`n`$, and their square-root likelihoods have mutual distances of order at least $`R^{-1/2}`$ by Section 2. Sphere packing implies
 
@@ -171,7 +171,7 @@ For the upper bound, prepare $`|+\rangle`$, apply one $`U_\varphi`$ and measure 
 
 The query derivative also gives a simpler fundamental lower bound with any measurement. For any phases $`\varphi,\varphi'`$, the single-shot purified input-output vectors have distance at most $`n|\varphi-\varphi'|`$. A measurement cannot enlarge this square-root-likelihood distance: for positive effects, apply the reverse triangle inequality to each pair of vectors $`\sqrt{E_y}\psi_\varphi,\sqrt{E_y}\psi_{\varphi'}`$ and sum their squared norm differences using $`\sum_y E_y=I`$ (or the corresponding integral). Thus the classical square-root-likelihood distance is at most $`n|\varphi-\varphi'|`$, irrespective of the output alphabet.
 
-Choose two phases inside the fixed interval separated by $`\Delta=c_I/(n\sqrt R)`$, where $`0<c_I\le\min(L/2,1/4)`$. Their single-shot affinity is at least $`1-n^2\Delta^2/2`$, and the product affinity is at least $`1-Rn^2\Delta^2/2\ge1-c_I^2/2`$ by Bernoulli's inequality. For any two probability laws with affinity $`A_R`$, total variation is at most $`\sqrt{1-A_R^2}`$ by Cauchy–Schwarz. Their equal-prior binary testing error is therefore bounded below by a positive numerical constant. Applying the midpoint test to any estimator proves a minimax lower bound of order $`1/(n^2R)`$.
+Choose two phases inside the fixed interval separated by $`\Delta=c_I/(n\sqrt R)`$, where $`0\lt c_I\le\min(L/2,1/4)`$. Their single-shot affinity is at least $`1-n^2\Delta^2/2`$, and the product affinity is at least $`1-Rn^2\Delta^2/2\ge1-c_I^2/2`$ by Bernoulli's inequality. For any two probability laws with affinity $`A_R`$, total variation is at most $`\sqrt{1-A_R^2}`$ by Cauchy–Schwarz. Their equal-prior binary testing error is therefore bounded below by a positive numerical constant. Applying the midpoint test to any estimator proves a minimax lower bound of order $`1/(n^2R)`$.
 
 For completeness, an unrestricted-alphabet construction attains that rate for all $`n,R`$. This is an established phase-estimation ingredient rather than the fixed-alphabet advance. Define an orthonormal set $`|k\rangle`$ of $`n`$-qubit computational basis states of Hamming weight $`k=0,\ldots,n`$ (one basis state per weight), and prepare
 
@@ -180,7 +180,7 @@ For completeness, an unrestricted-alphabet construction attains that rate for al
 a_k=\sqrt{\frac{2}{n+2}}\sin\frac{(k+1)\pi}{n+2}.
 ```
 
-The amplitudes are normalized, and the phase follows from a single oracle call per qubit. Set $`m=n+2`$, $`\vartheta_j=2\pi j/m`$ for $`0\le j<m`$, and use the discrete phase POVM on this subspace with effects $`|\eta_j\rangle\langle\eta_j|/m`$, where $`|\eta_j\rangle=\sum_{k=0}^n e^{ik\vartheta_j}|k\rangle`$. They sum to the identity on the probe subspace by discrete Fourier orthogonality. The orthogonal complement can be assigned to any existing outcome since it has zero probe probability.
+The amplitudes are normalized, and the phase follows from a single oracle call per qubit. Set $`m=n+2`$, $`\vartheta_j=2\pi j/m`$ for $`0\le j\lt m`$, and use the discrete phase POVM on this subspace with effects $`|\eta_j\rangle\langle\eta_j|/m`$, where $`|\eta_j\rangle=\sum_{k=0}^n e^{ik\vartheta_j}|k\rangle`$. They sum to the identity on the probe subspace by discrete Fourier orthogonality. The orthogonal complement can be assigned to any existing outcome since it has zero probe probability.
 
 For the outcome $`J`$, the complex readout $`W=e^{i\vartheta_J}`$ satisfies
 
@@ -196,7 +196,7 @@ The Fourier sum gives the first identity because every integer $`1-k+l`$ appeari
 =\frac{1-\gamma_n^2}{R}=O\!\left(\frac1{n^2R}\right).
 ```
 
-Project the sample mean to the nearest point on $`\{\gamma_n e^{it}:t\in I\}`$ and return its phase. For both true and estimated phase in $`I`$, the chord distance is bounded below by a fixed multiple of their absolute difference, using $`\gamma_n\ge1/2`$ and $`L<\pi`$. The nearest-point distance to the true curve point is at most twice the sample-mean error, proving the desired uniform risk upper bound. Unlike the fixed-$`K`$ theorem, this readout uses $`n+2`$ distinct labels, whose number grows with the probe block size.
+Project the sample mean to the nearest point on $`\{\gamma_n e^{it}:t\in I\}`$ and return its phase. For both true and estimated phase in $`I`$, the chord distance is bounded below by a fixed multiple of their absolute difference, using $`\gamma_n\ge1/2`$ and $`L\lt \pi`$. The nearest-point distance to the true curve point is at most twice the sample-mean error, proving the desired uniform risk upper bound. Unlike the fixed-$`K`$ theorem, this readout uses $`n+2`$ distinct labels, whose number grows with the probe block size.
 
 ## Attribution and interpretation
 

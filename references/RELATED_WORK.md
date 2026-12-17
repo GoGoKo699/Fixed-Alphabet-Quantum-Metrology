@@ -26,11 +26,15 @@ See the [converse](../science/converse.md) and [construction](../science/constru
 ### Information and finite alphabet
 
 - **Lu, Górecki, Macchiavello, Maccone (2024)**, [*Number of bits returned by a quantum estimation*](https://doi.org/10.1103/PhysRevA.110.032405), Physical Review A **110**, 032405; [primary full text](https://arxiv.org/html/2403.17345v2). Theorem 1 and Theorem 2 (in particular Eq. (16)) bound estimation mutual information using Fourier and Fisher quantities. The Fourier/square-root-probability perspective is therefore not a new ingredient here. Information bounds alone need not describe the global reliability of separating extended pieces of a specific bandlimited likelihood curve.
-- **Xie and Barron (1997)**, [*Minimax redundancy for the class of memoryless sources*](https://doi.org/10.1109/18.556120), IEEE Transactions on Information Theory **43**, 646–657. This classical redundancy–capacity result establishes the fixed-alphabet multinomial channel asymptotic. **Baniasadi, Favano, Barletta, Dytso (2026)**, [*Sharper Capacity Bounds for the Multinomial Channel: Extended version*](https://arxiv.org/abs/2612.21294v1), arXiv preprint, develops explicit finite-size bounds and records the fixed-alphabet asymptotic in Eq. (5). Here the count vector of $`R`$ iid categorical samples is exactly such a channel output. Its ordinary capacity is
-  ```math
-  C(R,K)=\frac{K-1}{2}\log R+O_K(1)
-  ```
-  in nats for fixed $`K`$, so the basic dimensional information obstruction is inherited. It is not the sharp repetition threshold of the present theorem.
+- **Xie and Barron (1997)**, [*Minimax redundancy for the class of memoryless sources*](https://doi.org/10.1109/18.556120), IEEE Transactions on Information Theory **43**, 646–657. This classical redundancy–capacity result establishes the fixed-alphabet multinomial channel asymptotic. **Baniasadi, Favano, Barletta, Dytso (2026)**, [*Sharper Capacity Bounds for the Multinomial Channel: Extended version*](https://arxiv.org/abs/2612.21294v1), arXiv preprint, develops explicit finite-size bounds and records the fixed-alphabet asymptotic in Eq. (5).
+
+Here the count vector of $`R`$ iid categorical samples is exactly such a channel output. Its ordinary capacity is
+
+```math
+C(R,K)=\frac{K-1}{2}\log R+O_K(1)
+```
+
+in nats for fixed $`K`$, so the basic dimensional information obstruction is inherited. It is not the sharp repetition threshold of the present theorem.
 
 To see the distinction, give the phase a uniform prior on its fixed interval. If an estimator has mean-squared error $`D`$, the entropy bound gives
 ```math
