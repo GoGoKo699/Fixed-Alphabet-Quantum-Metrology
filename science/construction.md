@@ -111,7 +111,7 @@ No difficult collective POVM compiler is needed. Expand $`A_i=\sum_s c_{is}P_{is
 
 1. With probability $`2\lambda |c_{is}|`$ choose term (i,s), measure its signed Pauli observable $`\mathrm{sgn}(c_{is})P_{is}`$, emit i on sign +1 and K on sign -1.
 2. With probability $`1/K-\lambda L_i`$ emit label i directly, for each $`i\leq d`$.
-3. With probability $`1/K-\lambda\sum_iL_i`$ emit label K directly.
+3. With probability $`1/K-\lambda\sum_{i=1}^{d} L_i`$ emit label K directly.
 
 All these probabilities are nonnegative and sum to 1. The contribution of the term branches to the probability of i is $`\lambda L_i+\lambda \langle A_i\rangle`$, so the direct labels supply the correct baseline. The common fallback label is K, not a discarded trial. The random choice and signs are erased from the delivered record. These rational probabilities can be sampled using fair private bits (exact variable-time sampling); such classical implementation costs depend only on the fixed K. No measurement basis or setting identifier is returned.
 
@@ -185,4 +185,4 @@ The preparation uses the usual all-to-all star CNOT circuit for each GHZ; other 
 
 When K=2, a single logical probe at frequency one with a monotone $`X`$-measurement likelihood on the same band, followed by clipped inversion of its empirical frequency, gives the $`O(1/R)`$ benchmark. The extra queries may be padded. This does not achieve the per-shot Heisenberg prefactor for increasing n.
 
-The constants can be large for large K because of the explicit positivity margin. The result fixes K before taking n and R large and does not establish the same scaling with growing K, on a full periodic circle, or under detector noise, dephasing, setting leakage, or nonidentical shot experiments. The mathematical threshold concerns ideal supplied phase calls and a fixed retained output alphabet; it is not a hardware advantage claim.
+The constants can be large for large K because of the explicit positivity margin. The result fixes K before taking n and R large and does not establish the same scaling with growing K, on a full periodic circle, or under setting leakage or nonidentical shot experiments. For independent phase errors and calibrated readout confusion, the [noisy construction](noisy_readout.md#synthesizing-one-harmonic-despite-dephasing) reuses the curve and changes how its coordinates are measured.

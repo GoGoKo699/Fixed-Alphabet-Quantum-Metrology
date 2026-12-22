@@ -61,3 +61,13 @@ The provided data are $`R`$ independent labels drawn from these three probabilit
 The general three-outcome construction increases the fine frequency to order $`n`$, maintaining a fixed coarse call and a positive radius. At fixed $`K=3`$, the theorem shows that repetition order $`n^2\log n`$ is both sufficient and necessary to attain worst-case MSE of order $`1/(n^2R)`$ (with different constants allowed). The logarithm is needed to suppress rare wrong-turn errors enough for this worst-case squared-error target; simply obtaining a locally steep response is not sufficient.
 
 This finite example demonstrates the coordinate and measurement mechanism. It does not itself establish the asymptotic theorem. For the nested construction at any fixed alphabet size and its performance guarantee, see the [construction](../science/construction.md); see the [converse](../science/converse.md) for why improving the POVM or internal circuit cannot remove the threshold under the same interface.
+
+## What if the detector confuses two labels?
+
+In the same ideal-call example suppose a calibrated detector flips labels 1 and 3 with probability $`p`$, leaving 2 unchanged. The first visible probability is $`(1-p)q_1+p q_3`$. Since both endpoints have the same second probability, the first visible difference is
+
+```math
+(1-2p)(\sqrt3-1)/72.
+```
+
+At $`p=1/4`$ the separation halves. At $`p=1/2`$ the two displayed endpoint laws coincide completely. The fixed experiment then fails on these two phases no matter how often it is repeated. An optimized sensor can still use the detector’s two distinct columns and attain risk of order $`1/R`$. This is the [rank-two case](../science/noisy_readout.md#why-rank-is-the-relevant-dimension).

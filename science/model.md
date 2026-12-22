@@ -1,4 +1,6 @@
-# Model and principal theorem
+# Ideal model and principal theorem
+
+The [noisy model and theorem](noisy_readout.md) keep the same shot and estimation rules while allowing independent phase errors and calibrated label confusion.
 
 ## A detector with a fixed output alphabet
 
@@ -93,4 +95,4 @@ The weaker condition $`n^2\lesssim_K R^{K-2}`$ comes from ordinary packing of di
 
 A multiscale GHZ construction attains the threshold with only the final $`K`$-valued record. It is a fixed detector, not a protocol that silently attaches a new random setting or multiple independent readouts to every label.
 
-This theorem determines the threshold for attaining the stated global benchmark. It does **not** establish the full optimal risk curve for intermediate repetition budgets, optimal leading constants, robustness to phase noise or GHZ-preparation errors, or a result uniform in a growing alphabet size. An interval strictly inside $`(0,\pi)`$ ensures that the lowest-frequency cosine provides a calibrated monotone coordinate; other phase intervals can require a revised construction. The unrestricted-query formulation does not itself assert favorable wall-clock, connectivity, noise or hardware crossover costs.
+This theorem determines the threshold for attaining the stated global benchmark. It does **not** establish the full optimal risk curve for intermediate repetition budgets, optimal leading constants, robustness to correlated phase noise or GHZ-preparation errors, or a result uniform in a growing alphabet size. An interval strictly inside $`(0,\pi)`$ ensures that the lowest-frequency cosine provides a calibrated monotone coordinate; other phase intervals can require a revised construction. The unrestricted-query formulation does not itself assert favorable wall-clock, connectivity, noise or hardware crossover costs.
