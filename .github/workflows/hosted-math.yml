@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '763472ddd0ecd9018a2f92fd44669b566285fb58'
+      CAPTURE_REVISION: '7ec33a84db4b5bca292b84fc0e08f1d4ff1ea81a'
       PROOF_PAGE: 'science/noisy_readout.md'
     steps:
       - name: Check out validation helper source
