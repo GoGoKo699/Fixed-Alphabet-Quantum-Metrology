@@ -133,7 +133,7 @@ A^R\le\frac{2\sqrt D}{\beta\sqrt R}.
 For all sufficiently large $`R`$, the right-hand side is at most $`R^{-1/4}`$, giving $`A\le e^{-\log R/(4R)}`$. As before, this implies
 
 ```math
-\|h(\varphi)-h(\varphi')\|\ge\tfrac12\sqrt{\frac{\log R}{R}}
+\|h(\varphi)-h(\varphi')\|\ge\tfrac12\sqrt{(\log R)/R}
 ```
 
 for every pair in different cells. Thus each cell's entire likelihood image stays separated from every other cell's image at the thicker confidence scale. There is no need for an injectivity or derivative assumption in the spaces between cells.
@@ -177,7 +177,7 @@ For completeness, an unrestricted-alphabet construction attains that rate for al
 
 ```math
 |\Psi_\varphi\rangle=\sum_{k=0}^n a_k e^{ik\varphi}|k\rangle,\qquad
-a_k=\sqrt{\frac{2}{n+2}}\sin\frac{(k+1)\pi}{n+2}.
+a_k=\sqrt{2/(n+2)}\sin\frac{(k+1)\pi}{n+2}.
 ```
 
 The amplitudes are normalized, and the phase follows from a single oracle call per qubit. Set $`m=n+2`$, $`\vartheta_j=2\pi j/m`$ for $`0\le j\lt m`$, and use the discrete phase POVM on this subspace with effects $`|\eta_j\rangle\langle\eta_j|/m`$, where $`|\eta_j\rangle=\sum_{k=0}^n e^{ik\vartheta_j}|k\rangle`$. They sum to the identity on the probe subspace by discrete Fourier orthogonality. The orthogonal complement can be assigned to any existing outcome since it has zero probe probability.
