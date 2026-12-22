@@ -1,14 +1,18 @@
 # Fixed-Alphabet Quantum Metrology
 
-> Quantum phase estimation under a fixed retained categorical alphabet and repeated independently reset identical shots. Sharp global minimax repetition threshold: for fixed K >= 3, achieving MSE order 1/(n^2 R) needs and admits R of order n^(2/(K-2)) log n; for K=2 risk is order 1/R.
+> Find the number of independent identical shots needed to match full-output global phase precision on a fixed nonwrapping band. Each shot has at most n calls and sends one intended label through a fixed calibrated confusion matrix W. Only one visible report survives.
 
-## Scientific source
-- [Model and theorem](science/model.md): fixed compact interval, complete record, query resource and precise constants/regime.
-- [Converse](science/converse.md): two-point testing, query-limited motion, Hellinger sphere packing; no probability floor or uniform Fisher information assumption.
-- [Construction](science/construction.md): nested multiscale likelihood embedding, quantum POVM, estimator and matching achievable threshold.
-- [Interpretation](science/interpretation.md): local-vs-global distinction and restrictions.
-- [Related work](references/RELATED_WORK.md): inherited methods and closest results.
-- [Verification](verification/README.md): finite-instance reproducibility, not a numerical proof of the asymptotic bound.
-- [Learning route](learning/README.md), [30 milestones](learning/MILESTONES.md), [anchor bridge](learning/ANCHOR_BRIDGE.md): educational source, conceptual map and worked example.
+For independent hidden Gaussian phase errors of known standard deviation 0 <= sigma <= 1 per call, let M = min(n, sqrt(n)/sigma) with M = n at zero noise. The unrestricted minimax MSE is Theta(1/(M^2 R)). For fixed rank r = rank(W) >= 3, matching it requires and admits repetition order M^(2/(r-2)) log M. Rank two gives only Theta(1/R) risk. Rank one is uninformative. The ideal K-label result sets sigma = 0 and W = identity.
 
-Do not conflate the block-enhanced target 1/(n^2 R) with total coherent error 1/(nR)^2, or apply the threshold to known varying/adaptive shot settings, persistent memory, growing K or a full periodic circle.
+## Scientific routes
+
+- [Model and theorem](science/model.md) defines the ideal interval, records and query cost.
+- [Converse](science/converse.md) combines Hellinger excursions and reliable testing.
+- [Construction](science/construction.md) gives the nested curve, direct ideal POVM and decoder.
+- [Noisy theorem](science/noisy_readout.md) proves both derivative bounds, readout rank cases, harmonic synthesis, resource charges and the full-output benchmark.
+- [Interpretation](science/interpretation.md) distinguishes local sensitivity and global precision.
+- [Related work](references/RELATED_WORK.md) identifies inherited methods.
+- [Study](learning/README.md) links the [bridge](learning/ANCHOR_BRIDGE.md), [example](learning/WORKED_EXAMPLE.md) and [30 milestones](learning/MILESTONES.md).
+- [Verification](verification/README.md) describes python3 verification/check_construction.py and python3 verification/check_noise.py.
+
+The block benchmark differs from the coherent total-budget scale. Constants depend on fixed W. The claims exclude changing settings between shots, shared memory, a growing alphabet, uncalibrated or correlated noise and full-circle loss.

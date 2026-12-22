@@ -17,8 +17,9 @@ The review's focus is optical interferometry, but the fixed-frequency two-state 
 | §V.A, p. 20, Eqs. (95)–(99) | Number-state amplitudes and the $`N^2`$ Fisher information of the extreme coherent superposition. Translate it to an $`N`$-call phase register. |
 | §V.B, pp. 21–22, especially the paragraph following Eq. (107) | A globally unknown phase invalidates direct use of the high-frequency NOON fringe: a shift by $`2\pi/N`$ produces the same encoded state. The Bayesian criteria discussed there are not the fixed-alphabet minimax criterion here. |
 | §V.E, p. 25 | A phase element can be traversed repeatedly to amplify phase; multipass resource accounting is charged in uses of the phase element. This supplies the sequential interpretation of our frequency registers. |
+| §§VI.A.3 and VI.B.1, pp. 28–29, Eqs. (134)–(136) | Independent local dephasing attenuates a single coherence by visibility $`\eta`$. The review relates this parameter to a Fisher bound and introduces classical simulation. |
 
-The selected sections are sufficient as an entry. Below, the unknown phase is denoted by the model’s varphi notation; in the construction page its name is theta and the symbol phi denotes a known offset. The review's realistic optical noise, precision constants, and other specialized photonic resources are not part of the ideal phase-query model assumed here.
+In the ideal model the phase is varphi. In the construction and noise proofs the same unknown angle is theta, while phi denotes a known offset. The noise extension uses the review’s local dephasing model, with independent errors for each call. A shared random phase throughout a shot would lead to different correlations.
 
 ## Translate the notation
 
@@ -56,12 +57,18 @@ The following arguments are supplied by the project, not by the educational sour
 
 4. **A matching geometry is physically realizable.** Use a monotone coarse coordinate, recursively replace one coordinate by a radius and amplified angle, and retain the remaining coordinates. Bounded Hermitian coordinate operators give a valid fixed POVM after a sufficiently small affine rescaling into the probability simplex. The complete phase-call budget is the sum of the chosen register frequencies. Stable inversion followed by sampling concentration gives the precision target, including errors from wrong angular branches. See the [construction](../science/construction.md).
 
-In the stated model, for fixed $`K\ge3`$, the necessary and sufficient repetition scale is
+In the ideal model, for fixed $`K\ge3`$, the necessary and sufficient repetition scale is
 
 ```math
 R\asymp n^{2/(K-2)}\log n.
 ```
 
 Here the equality of orders refers to the threshold for attaining uniform MSE of order $`1/(n^2R)`$, not the risk at every smaller number of repetitions. The binary alphabet instead has global minimax MSE of order $`1/R`$. The theorem concerns a fixed nonzero-width phase band, identical independently repeated block experiments, and ordinary squared error on that band. It is not a restriction on protocols with adaptive or different disclosed measurements between blocks, or on collective quantum readout across blocks.
+
+## From local dephasing to noisy reports
+
+For our Gaussian error, $`\eta=e^{-\sigma^2/2}`$. After $`a`$ independent calls the complex X and Y expectation is $`\eta^a e^{ia\theta}`$. Equation (136) points to a precision crossover as $`n\sigma^2`$ grows. To connect that local bound to precision everywhere, [the noisy proof](../science/noisy_readout.md) controls the second derivative of a square-root Gaussian density and constructs a global receiver that uses every scale. The usable scale becomes $`M=\min(n,\sqrt n/\sigma)`$ for positive noise.
+
+Detector confusion has a separate effect. A fixed matrix of rank $`r`$ confines visible laws to mixtures of at most $`r`$ columns at a time. The packing proof then uses dimension $`r-1`$. In the opposite direction a randomized experiment on short probes synthesizes a single harmonic, and inversion of independent columns recovers the coordinates from counts. These steps explain why both the scale and rank enter the repetition threshold.
 
 For the smallest nonbinary example, continue to the [worked example](WORKED_EXAMPLE.md); for the exact statements and proofs, follow the scientific pages above.

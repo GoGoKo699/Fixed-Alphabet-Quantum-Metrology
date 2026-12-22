@@ -1,54 +1,58 @@
 # Fixed-Alphabet Quantum Metrology
 
-**How many independent repetitions does a quantum phase sensor need if its detector can retain only a fixed number of labels?**
+**How many repetitions recover the precision of a quantum phase sensor when each shot can report only one label?**
 
-A coherent block of $`n`$ elementary phase queries can generate local Fisher information of order $`n^2`$. But that does not ensure global phase identification: distant phases may have nearly indistinguishable output distributions. We quantify the extra repetitions required by a fixed readout alphabet.
+A high-frequency fringe distinguishes nearby phases but repeats at distant ones. A successful readout has to identify the right turn of the fringe as well as the position along it. The number of repetitions needed for both tasks depends on **how many independent labels survive the detector** and **how much coherence survives the phase calls**.
 
-## Result
+## The repetition threshold
 
-Consider an unknown phase on a fixed compact interval inside $`(0,\pi)`$. Each independently reset shot uses at most $`n`$ elementary phase queries and returns only one of $`K`$ labels. The same shot experiment is repeated $`R`$ times. All trials count, and no unreported settings or intermediate records are supplied to the estimator.
+The unknown phase lies in a fixed compact interval inside $`(0,\pi)`$. Each of $`R`$ independently reset, identical shots uses at most $`n`$ elementary phase calls. The estimator receives one symbol per shot. Every trial counts, with no access to internal settings or measurement records.
 
-For fixed $`K\ge 3`$, the necessary and sufficient repetition order for achieving worst-case squared phase error of order $`1/(n^2R)`$ is
+With ideal calls and $`K\ge3`$ fixed labels, the necessary and sufficient repetition order for worst-case mean-square error $`O(1/(n^2R))`$ is
 
 ```math
-\boxed{R_{\mathrm{threshold}}\asymp n^{2/(K-2)}\log n.}
+R_{\mathrm{threshold}}\asymp n^{2/(K-2)}\log n .
 ```
 
-| Retained labels $`K`$ | Repetitions required for block-enhanced global precision |
-| --- | --- |
-| 2 | Impossible asymptotically; minimax risk is $`\Theta(1/R)`$ |
-| 3 | Order $`n^2\log n`$ |
-| 4 | Order $`n\log n`$ |
-| 5 | Order $`n^{2/3}\log n`$ |
-| Fixed $`K\ge3`$ | Order $`n^{2/(K-2)}\log n`$ |
+The [noisy theorem](science/noisy_readout.md) allows an independent hidden Gaussian phase error of known standard deviation $`0\le\sigma\le1`$ on every call. A fixed calibrated confusion matrix $`W`$ maps intended labels to visible reports. Put $`r=\mathrm{rank}(W)`$ and $`M=\min(n,\sqrt n/\sigma)`$, with $`M=n`$ at zero noise. The best risk with unrestricted output is now $`\Theta(1/(M^2R))`$. For $`r\ge3`$, the threshold to match it is
 
-The converse allows arbitrary phase-independent within-shot controls, ancillas, adaptive instruments and zero-probability outcomes. It assumes neither a uniform local Fisher-information bound nor a lower bound on outcome probabilities. The constructive matching upper bound uses a multiscale phase-probe measurement with exactly the stated number of retained labels.
+```math
+\boxed{R_{\mathrm{threshold}}\asymp M^{2/(r-2)}\log M.}
+```
 
-The logarithm is not merely the ordinary finite-alphabet counting constraint: the query-limited square-root likelihood curve must make a constant excursion in each of order $`n`$ separated phase cells. Global risk requires the resulting excursions to remain distinguishable at a confidence scale exceeding ordinary statistical resolution. Packing their separated neighborhoods gives the logarithmic overhead.
+| Readout rank | Ideal phase calls | Fixed positive phase noise |
+|---|---|---|
+| 1 | No information | No information |
+| 2 | Best risk of order $`1/R`$ | Best risk of order $`1/R`$ |
+| 3 | $`n^2\log n`$ repetitions | $`n\log n`$ repetitions |
+| 4 | $`n\log n`$ repetitions | $`\sqrt n\log n`$ repetitions |
+| 5 | $`n^{2/3}\log n`$ repetitions | $`n^{1/3}\log n`$ repetitions |
 
-## Explore the result
+The noisy column requires fewer repeats because the benchmark itself has worsened. Even a detector with many visible symbols can have rank two. Conversely, a fixed invertible confusion matrix preserves the threshold order, though inversion can make the constants large.
 
-- [Model and theorem](science/model.md): operational restrictions, minimax statement and resource accounting.
-- [Converse](science/converse.md): binary obstruction, query-bandwidth control and sharp likelihood-curve packing.
-- [Construction](science/construction.md): nested multiscale encoding, quantum measurement and global estimator.
-- [Interpretation and boundaries](science/interpretation.md): why local Fisher information is insufficient and what changes if side records are allowed.
-- [Verification](verification/README.md): finite-instance checks of the construction and estimator geometry.
-- [Learning route](learning/README.md) and [30 milestones](learning/MILESTONES.md): targeted educational anchor, worked example and conceptual route.
-- [Related work](references/RELATED_WORK.md) and [bibliography](references/references.bib): closest methods, inherited ingredients and the distinction of this result.
+## Why the logarithm appears
+
+Uniform precision forces the square roots of the visible probabilities to trace a curve with many substantial excursions. Confusing two distant excursions is much more costly than making a small error on one of them. The confidence needed to control those mistakes gives the logarithm. The converse allows adaptive controls inside each shot and zero-probability outcomes.
+
+The matching measurement encodes slower fringes in the radii of faster ones. With phase noise, it uses shorter probes and a private random phase shift to reproduce a chosen harmonic with bounded fluctuations. One sampled label carries the result of that shot. The decoder uses visible frequencies to undo the calibrated mixing and fit the curve.
+
+## Reading routes
+
+- Start with the [ideal model](science/model.md), [converse](science/converse.md) and [construction](science/construction.md).
+- For noisy calls and detectors, read the [rank theorem and proof](science/noisy_readout.md), then the [interpretation and limits](science/interpretation.md).
+- For a concrete sensor, see the [three-label example](learning/WORKED_EXAMPLE.md), [learning route](learning/README.md) and [30 milestones](learning/MILESTONES.md).
+- For attribution and comparisons, see [related work](references/RELATED_WORK.md) and the [bibliography](references/references.bib).
 
 ## Reproduce
 
-From the repository root, with Python 3.10 or later (standard library only):
+Run both [finite checks](verification/README.md) from the repository root with Python 3.10 or later and its standard library.
 
 ```bash
 python3 verification/check_construction.py
+python3 verification/check_noise.py
 ```
 
-The script checks exact finite POVM identities, explicit GHZ likelihoods, query budgets, sampled global inverse inequalities and seeded decoder examples. The asymptotic theorem rests on the analytic proofs.
-
-## Scope
-
-The result concerns independent **identical** shots, fixed $`K`$, a nonwrapping interval and ideal noiseless elementary phase gates. The total query budget is $`nR`$; the benchmark $`1/(n^2R)`$ is block-enhanced precision, not the coherent total-budget benchmark $`1/(nR)^2`$. Allowing adaptive or externally scheduled settings, increasing the alphabet, retaining additional records or carrying quantum memory between shots changes the problem. We do not claim the full intermediate-budget risk curve or noise robustness.
+The total budget is at most $`nR`$ phase calls. The theorem concerns independent blocks. A single coherent experiment across the total budget, known changing settings, drifting calibration, correlated errors or a growing alphabet require separate analysis. The result gives the threshold order for matching the benchmark and leaves the full risk curve below threshold open.
 
 ## Purpose
 

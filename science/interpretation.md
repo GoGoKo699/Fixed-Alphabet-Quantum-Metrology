@@ -18,6 +18,12 @@ n\lesssim\left(\frac{R}{\log R}\right)^{(K-2)/2}.
 
 For fixed $`K`$, inverting this inequality yields the claimed repetition order. The [construction](construction.md) gives a matching family of folded but separated nested curves; one low-frequency coordinate disambiguates high-frequency excursions. Their coordinates are encoded in physically valid categorical probabilities rather than digital copies of several independent measurement outcomes.
 
+## Two physically distinct kinds of noise
+
+A fixed invertible readout matrix lets the decoder estimate the intended frequencies by applying its inverse. That changes the sample variance by a constant factor. When the matrix loses rank, distinct intended mixtures can become indistinguishable. For instance, a detector with three visible lights whose third response column is the average of the other two supplies just one independent probability. Adding the third light has not lifted the binary obstruction.
+
+Independent phase errors act earlier. A long probe loses visibility exponentially with its length, and inverting the visibility of an arbitrarily long probe would amplify statistical error. The [noisy theorem](noisy_readout.md) uses shorter probes to synthesize a bounded estimate of one randomly chosen harmonic. It separates the effects of lowering the precision benchmark and reducing the dimension of the observed probability vectors.
+
 ## What would escape the obstruction?
 
 | Modification | Why the theorem does not apply unchanged |
@@ -33,4 +39,4 @@ None of these changes is an error in other metrology protocols; they are precise
 
 ## Remaining scientific questions
 
-The sharp repetition order leaves open the complete minimax risk at intermediate $`R`$, effective finite-size constants, full-circle constructions without a calibrated monotone coordinate, and robustness under noisy or imperfectly reset shot dynamics. A meaningful hardware extension would compare the cost of increasing the output interface with the additional interrogation time, repetition and control cost, while keeping the information recorded and charged explicit.
+The sharp repetition order leaves open the complete minimax risk at intermediate $`R`$, effective finite-size constants, full-circle constructions without a calibrated monotone coordinate, and robustness under unknown calibration, correlated noise or imperfect resets. A meaningful hardware extension would compare the cost of increasing the output interface with the additional interrogation time, repetition and control cost, while keeping the information recorded and charged explicit.
