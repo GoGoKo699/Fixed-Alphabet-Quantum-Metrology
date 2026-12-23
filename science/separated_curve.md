@@ -14,7 +14,7 @@ Then $`a/m`$ lies between $`A\delta B/2`$ and $`A\delta B`$, and $`a`$ tends to 
 
 ## Geometric guarantee
 
-We construct a bounded curve $`F:I\to\mathbb R^d`$ with constant speed $`L`$ and Lipschitz first derivative. The estimates are
+We construct a bounded curve $`F`$ on $`I`$ in $`d`$-dimensional Euclidean space with constant speed $`L`$ and Lipschitz first derivative. The estimates are
 
 ```math
 L\asymp(m/a)^{d-1},\qquad

@@ -34,7 +34,7 @@ Thus the experiment has a finite external readout interface; introducing a known
 Define the optimal global minimax risk at the given budgets by
 
 ```math
-\mathcal R_K(n,R;I)
+\mathrm{Risk}_K(n,R;I)
 =\inf_{\mathcal A,\widehat\varphi}
 \sup_{\varphi\in I}\mathbb E_\varphi[(\widehat\varphi(Y_1,\ldots,Y_R)-\varphi)^2],
 ```
@@ -56,7 +56,7 @@ This rate holds for all positive integers $`n,R`$. A standard sine-state probe a
 **Theorem 2 (binary readout).** With only two external outcomes per identical shot,
 
 ```math
-\mathcal R_2(n,R;I)=\Theta_I\!\left(\frac1R\right)
+\mathrm{Risk}_2(n,R;I)=\Theta_I\!\left(\frac1R\right)
 ```
 
 uniformly over all $`n,R\ge1`$. No increase in coherent block size can improve the uniform global rate of this binary interface. One ordinary single-qubit phase measurement attains the order.

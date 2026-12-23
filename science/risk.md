@@ -8,7 +8,7 @@ Keeping one label from each of $`R`$ identical shots puts a ceiling on the preci
 
 Take the fixed nondegenerate compact phase interval $`I\subset(0,\pi)`$. The loss is ordinary squared error on it. Each independently reset shot uses at most $`n`$ forward phase calls and one fixed, known column-stochastic detector $`W`$. The unknown phase is the same throughout. On each call an independent hidden Gaussian error of known standard deviation $`0\le\sigma\le1`$ is added. A shot may use arbitrary parameter-independent controls, ancillas, private randomness and internal feedforward. Only one visible label leaves it. The entire shot design may depend on the known budgets and calibration and is the same for all repetitions.
 
-Write $`\mathcal R`$ for the infimum, over such designs and estimators, of the supremum mean-square error over $`I`$. For rank $`r\ge3`$ use the following notation, local to this proof.
+Write $`\mathrm{Risk}`$ for the infimum, over such designs and estimators, of the supremum mean-square error over $`I`$. For rank $`r\ge3`$ use the following notation, local to this proof.
 
 ```math
 \begin{aligned}
@@ -25,7 +25,7 @@ Take $`M=n`$ at zero noise. Logs are natural. The quantity $`\delta`$ is the sta
 
 ```math
 \boxed{\displaystyle
-\mathcal R\asymp
+\mathrm{Risk}\asymp
 \max\left\{\frac{1}{M^2R},\frac{B^{2(d-1)}}{R^d}\right\}.}
 ```
 
@@ -105,7 +105,7 @@ P=\min\left\{M,\ c\left(\frac{R}{\log(eR)}\right)^{(d-1)/2}\right\}.
 Use the [nested curve](construction.md) and [bounded harmonic experiment](noisy_readout.md#emitting-one-label) with frequency base $`b=\lfloor(P/(16d))^{1/(d-1)}\rfloor`$. The experimental call budget still uses $`n`$ and every required harmonic is at most $`M/16`$. For sufficiently large $`P`$ the established inverse and concentration estimates yield
 
 ```math
-\mathcal R\le \frac{C}{RP^2}+C e^{-c'R/b^2}.
+\mathrm{Risk}\le \frac{C}{RP^2}+C e^{-c'R/b^2}.
 ```
 
 Choose $`c`$ small enough for the second term to be $`O(R^{-d})`$. Since $`B^2\asymp\log(eR)`$ here, this gives the required order. Bounded $`P`$ is handled by the one-call binary estimator through two distinct columns, with constants enlarged for bounded $`R`$.
@@ -114,7 +114,7 @@ Choose $`c`$ small enough for the second term to be $`O(R^{-d})`$. Since $`B^2\a
 
 For $`X\le R^{1/8}`$ the sensor needs a different geometry. Separate nearby parts of a curve by a small amount when mistaking them costs little. Spend more space on parts whose confusion would produce a large phase error.
 
-1. The [separated curve construction](separated_curve.md) gives a bounded path $`F:I\to\mathbb R^d`$ of speed $`L\asymp(\delta B)^{1-d}`$. Its curvature is bounded by $`C/a`$ with $`a=A\delta X^2`$ for large fixed $`A`$. A nearest-point decoder under sub-Gaussian coordinate noise of scale $`\delta`$ and bias $`O(\delta)`$ has risk $`O(\delta^2/L^2)`$. Indeed the construction suppresses distant errors separately at each spatial scale.
+1. The [separated curve construction](separated_curve.md) gives a bounded path $`F`$ on $`I`$ in $`d`$-dimensional Euclidean space of speed $`L\asymp(\delta B)^{1-d}`$. Its curvature is bounded by $`C/a`$ with $`a=A\delta X^2`$ for large fixed $`A`$. A nearest-point decoder under sub-Gaussian coordinate noise of scale $`\delta`$ and bias $`O(\delta)`$ has risk $`O(\delta^2/L^2)`$. Indeed the construction suppresses distant errors separately at each spatial scale.
 2. The [phase measurement and bounded inversion](noisy_encoder.md) produce a private bounded vector with mean within $`O(\delta)`$ of $`F(\theta)`$ from at most $`n`$ calls. In the ideal case an ordinary sine-state phase measurement suffices. For dephasing the proof controls the Fourier coefficients of a joint spin and charge measurement.
 3. Convert that vector $`V`$ to one intended label. Select $`d+1=r`$ independent columns of $`W`$, forming a matrix $`Q`$. Use probabilities $`1/r+\lambda V_i`$ on the first $`d`$ selected labels and $`1/r-\lambda\sum_i V_i`$ on the last. A fixed sufficiently small $`\lambda\gt0`$ keeps each at least $`1/(2r)`$. Other intended labels have probability zero. Apply a fixed left inverse of $`Q`$ to the empirical visible frequencies, subtract the baseline on the first $`d`$ entries and divide by $`\lambda`$. This estimate has mean $`\mathbb E V`$. Coordinatewise Hoeffding bounds and the fixed linear map give the required sub-Gaussian tail. No private measurement outcome or random seed is retained.
 

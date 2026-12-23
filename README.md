@@ -5,7 +5,7 @@
 Consider three ideal labels. With $`R`$ independent repetitions and $`n`$ phase calls in each shot, the best worst-case mean-square error on a fixed band is
 
 ```math
-\mathcal R_3\asymp
+\mathrm{Risk}_3\asymp
 \max\left\{\frac{1}{n^2R},\frac{1+\log_+(R/n)}{R^2}\right\},
 ```
 
@@ -31,7 +31,7 @@ At zero noise use $`M=D=n`$. The [minimax theorem](science/risk.md) gives
 ```math
 \begin{aligned}
 P&=1+\log_+(R^{d/2}/D),\\
-\mathcal R&\asymp\max\left\{\frac1{M^2R},\frac{P^{d-1}}{R^d}\right\}.
+\mathrm{Risk}&\asymp\max\left\{\frac1{M^2R},\frac{P^{d-1}}{R^d}\right\}.
 \end{aligned}
 ```
 
