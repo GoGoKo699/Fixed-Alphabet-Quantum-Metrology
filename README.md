@@ -1,58 +1,70 @@
 # Fixed-Alphabet Quantum Metrology
 
-**How many repetitions recover the precision of a quantum phase sensor when each shot can report only one label?**
+**How accurately can we measure a phase if each shot reports only one of a few labels?**
 
-A high-frequency fringe distinguishes nearby phases but repeats at distant ones. A successful readout has to identify the right turn of the fringe as well as the position along it. The number of repetitions needed for both tasks depends on **how many independent labels survive the detector** and **how much coherence survives the phase calls**.
-
-## The repetition threshold
-
-The unknown phase lies in a fixed compact interval inside $`(0,\pi)`$. Each of $`R`$ independently reset, identical shots uses at most $`n`$ elementary phase calls. The estimator receives one symbol per shot. Every trial counts, with no access to internal settings or measurement records.
-
-With ideal calls and $`K\ge3`$ fixed labels, the necessary and sufficient repetition order for worst-case mean-square error $`O(1/(n^2R))`$ is
+Consider three ideal labels. With $`R`$ independent repetitions and $`n`$ phase calls in each shot, the best worst-case mean-square error on a fixed band is
 
 ```math
-R_{\mathrm{threshold}}\asymp n^{2/(K-2)}\log n .
+\mathcal R_3\asymp
+\max\left\{\frac{1}{n^2R},\frac{1+\log_+(R/n)}{R^2}\right\},
 ```
 
-The [noisy theorem](science/noisy_readout.md) allows an independent hidden Gaussian phase error of known standard deviation $`0\le\sigma\le1`$ on every call. A fixed calibrated confusion matrix $`W`$ maps intended labels to visible reports. Put $`r=\mathrm{rank}(W)`$ and $`M=\min(n,\sqrt n/\sigma)`$, with $`M=n`$ at zero noise. The best risk with unrestricted output is now $`\Theta(1/(M^2R))`$. For $`r\ge3`$, the threshold to match it is
+where $`\log_+ x=\max(0,\log x)`$. This gives two different scales for the number of calls per shot. **The full coherent gain lasts up to order $`\sqrt{R/\log R}`$ calls. Reaching the best precision possible with three labels takes order $`R`$ calls.** Between them extra calls still help, through the logarithm.
+
+A high-frequency fringe distinguishes nearby phases but repeats at distant ones. When the decoder confuses two parts of a fringe, the cost depends on how far apart the phases are. The optimal construction uses larger gaps between parts of the measurement curve whose confusion would be most expensive.
+
+## The complete risk curve
+
+The unknown phase lies in a fixed nondegenerate compact interval inside $`(0,\pi)`$. Each independently reset shot uses the same experiment with at most $`n`$ elementary forward phase calls. A known, fixed confusion matrix $`W`$ converts one intended label into one visible report. Every shot counts. Only the $`R`$ reports reach the estimator.
+
+Each phase call has an independent hidden Gaussian error with known standard deviation $`0\le\sigma\le1`$. For fixed detector rank $`r\ge3`$ set
 
 ```math
-\boxed{R_{\mathrm{threshold}}\asymp M^{2/(r-2)}\log M.}
+\begin{aligned}
+d&=r-1,\qquad M=\min(n,\sqrt n/\sigma),\\
+D&=\min(n,M\sqrt{\log(eR)}).
+\end{aligned}
 ```
 
-| Readout rank | Ideal phase calls | Fixed positive phase noise |
-|---|---|---|
-| 1 | No information | No information |
-| 2 | Best risk of order $`1/R`$ | Best risk of order $`1/R`$ |
-| 3 | $`n^2\log n`$ repetitions | $`n\log n`$ repetitions |
-| 4 | $`n\log n`$ repetitions | $`\sqrt n\log n`$ repetitions |
-| 5 | $`n^{2/3}\log n`$ repetitions | $`n^{1/3}\log n`$ repetitions |
+At zero noise use $`M=D=n`$. The [minimax theorem](science/risk.md) gives
 
-The noisy column requires fewer repeats because the benchmark itself has worsened. Even a detector with many visible symbols can have rank two. Conversely, a fixed invertible confusion matrix preserves the threshold order, though inversion can make the constants large.
+```math
+\begin{aligned}
+P&=1+\log_+(R^{d/2}/D),\\
+\mathcal R&\asymp\max\left\{\frac1{M^2R},\frac{P^{d-1}}{R^d}\right\}.
+\end{aligned}
+```
 
-## Why the logarithm appears
+The first term is the full-output precision. The second quantifies the cost of reporting only one label. Rank two gives order $`1/R`$ for every query budget. Rank one gives no information. An ideal detector with $`K`$ labels has rank $`K`$. Even with many visible lights a detector can have rank two.
 
-Uniform precision forces the square roots of the visible probabilities to trace a curve with many substantial excursions. Confusing two distant excursions is much more costly than making a small error on one of them. The confidence needed to control those mistakes gives the logarithm. The converse allows adaptive controls inside each shot and zero-probability outcomes.
+| Question for rank at least three | Answer up to fixed factors |
+|---|---|
+| How many repetitions recover the full-output precision? | $`M^{2/(r-2)}\log M`$ for large $`M`$ |
+| What error remains with arbitrarily many calls per shot? | $`R^{-(r-1)}`$ |
+| How many calls per shot reach that error with ideal calls? | $`R^{(r-1)/2}`$ |
+| How many at fixed positive phase noise? | $`R^{r-1}/\log(eR)`$ |
 
-The matching measurement encodes slower fringes in the radii of faster ones. With phase noise, it uses shorter probes and a private random phase shift to reproduce a chosen harmonic with bounded fluctuations. One sampled label carries the result of that shot. The decoder uses visible frequencies to undo the calibrated mixing and fit the curve.
+## How one label can carry a phase
 
-## Reading routes
+The [lower bound](science/risk.md#how-the-lower-bound-uses-the-number-of-turns) compares tests between phases at many distances. It limits how often a physically accessible likelihood can turn while keeping those tests reliable.
 
-- Start with the [ideal model](science/model.md), [converse](science/converse.md) and [construction](science/construction.md).
-- For noisy calls and detectors, read the [rank theorem and proof](science/noisy_readout.md), then the [interpretation and limits](science/interpretation.md).
-- For a concrete sensor, see the [three-label example](learning/WORKED_EXAMPLE.md), [learning route](learning/README.md) and [30 milestones](learning/MILESTONES.md).
-- For attribution and comparisons, see [related work](references/RELATED_WORK.md) and the [bibliography](references/references.bib).
+A [nested fringe measurement](science/construction.md) suffices to reach the full-output benchmark when enough repetitions are available. Near the best precision allowed by the label counts, use a [curve with unequal spacing](science/separated_curve.md). A [phase measurement inside the shot](science/noisy_encoder.md) produces bounded coordinates in expectation, compensating for dephasing when needed. Sample one label from probabilities linear in those coordinates. The decoder inverts the calibrated detector on independent columns and fits the curve to the resulting frequencies.
 
-## Reproduce
+The total cost is at most $`nR`$ calls. The design assumes ideal auxiliary operations and known calibration. The constants depend on the detector and interval. Gate synthesis and classical processing time are separate costs. Changing settings between shots, shared memory, a growing alphabet or correlated errors require separate analysis.
 
-Run both [finite checks](verification/README.md) from the repository root with Python 3.10 or later and its standard library.
+## Reading and reproduction
+
+- [Scientific route](science/README.md) covers the [model](science/model.md), [repetition threshold](science/noisy_readout.md), [full risk theorem](science/risk.md) and [interpretation](science/interpretation.md).
+- [Learning route](learning/README.md) includes a [three-label example](learning/WORKED_EXAMPLE.md) and [30 milestones](learning/MILESTONES.md).
+- [Related work](references/RELATED_WORK.md) and the [bibliography](references/references.bib) identify the inherited methods.
+
+Run the [finite checks](verification/README.md) with Python 3.10 or later and the standard library.
 
 ```bash
 python3 verification/check_construction.py
 python3 verification/check_noise.py
+python3 verification/check_risk.py
 ```
-
-The total budget is at most $`nR`$ phase calls. The theorem concerns independent blocks. A single coherent experiment across the total budget, known changing settings, drifting calibration, correlated errors or a growing alphabet require separate analysis. The result gives the threshold order for matching the benchmark and leaves the full risk curve below threshold open.
 
 ## Purpose
 

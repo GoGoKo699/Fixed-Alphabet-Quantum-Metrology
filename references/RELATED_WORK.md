@@ -8,12 +8,14 @@ The same unknown phase in a fixed compact interval is interrogated in each of $`
 
 In the ideal case, for fixed $`K\ge 3`$, the sharp repetition threshold for uniform squared-error risk of order $`1/(n^2R)`$ is $`R`$ of order at least $`n^{2/(K-2)}\log n`$ (constants may depend on the fixed model and target risk constant). For $`K=2`$, the best uniform risk is of order $`1/R`$, even on the proper interval where an injective binary likelihood is available. These statements are *not* limits on arbitrary adaptive or coherent phase estimation, nor do they assert optimality against the coherent total-query benchmark $`1/(nR)^2`$.
 
-The contribution is the combination of:
+Two ingredients establish the repetition threshold.
 
 - A uniform minimax **reliability** converse: finite-bandwidth phase-query likelihoods form curves in the square-root simplex of dimension $`K-1`$. The target risk forces many disjoint parameter regions to have appreciable image diameter. Regions separated in parameter must also be distinguishable with sufficiently small error, leading to a Hellinger separation margin of order $`\sqrt{\log R/R}`$. Packing those extended images gives the sharp logarithmic cost instead of mere packing of separated representative points.
 - A matching **fixed-alphabet realization**: a nested cylindrical phase map encoded in expectation values of a finite product of multiscale logical phase probes, read out by one fixed positive $`K`$-outcome POVM; all phase calls are charged. Global decoding of its count vector controls both fine-scale estimation and branch errors.
 
-See the [converse](../science/converse.md) and [construction](../science/construction.md) for the actual statements, quantifiers, and proofs. The lower bound does not require a strictly positive likelihood or a locally unbiased estimator.
+For arbitrary repetition budgets the [full risk theorem](../science/risk.md) tracks how the confidence penalty decreases as more likelihood turns become available. At detector rank $`r\ge3`$ its best count-limited error is of order $`R^{-(r-1)}`$. The theorem prices the number of phase calls needed to reach this order and the remaining error at smaller budgets.
+
+For the ideal threshold see the [converse](../science/converse.md) and [construction](../science/construction.md) for the actual statements, quantifiers, and proofs. The lower bound does not require a strictly positive likelihood or a locally unbiased estimator.
 
 ## 2. Closest published and preprint works
 
@@ -63,6 +65,18 @@ The [noisy theorem](../science/noisy_readout.md) keeps the same identical-shot g
 
 The combination determines which repetition order recovers the available global precision after both sources of noise. The constants depend on a fixed calibrated detector. The theorem gives no uniform guarantee as the detector approaches rank loss.
 
+### Analog coding and the cost of a wrong turn
+
+**Taherzadeh and Khandani (2008)**, [*Robust Joint Source-Channel Coding for Delay-Limited Applications*](https://arxiv.org/pdf/0805.4023), Theorems 1–2 and 8, give an important classical comparison. Write $`z`$ for the standard deviation of additive white Gaussian noise in their channel. In dimension $`d`$ their shift maps exhibit the distortion scale $`z^{2d}(-\log z)^{d-1}`$ at small $`z`$. A different family reaches order $`z^{2d}`$. Setting $`z=R^{-1/2}`$ gives the same two statistical scales that appear in our result. The principle of giving more protection to errors that would move the estimate farther is already present in such codes.
+
+In the coding problem the sender knows the scalar to be transmitted and can directly choose a signal vector. Here the apparatus must generate its coordinates from an unknown phase. All probabilities come from a bounded number of quantum calls. The observed data are independent categories drawn from those probabilities. Even a code assigning well-separated points to a phase grid would still need a physically allowed interpolation for every phase between grid points. The [turn-count converse](../science/risk.md#only-finitely-many-turns-matter) quantifies this restriction. The [separated curve](../science/separated_curve.md) combines classical ingredients including Gray order, a Hilbert traversal and spiral modulation with level-dependent spacing and control of curvature. These bounds make the interpolation implementable in the specified query model.
+
+### Mixed spins and phase reconstruction
+
+**D'Ariano, Macchiavello and Perinotti (2005)**, [*Optimal phase estimation for qubit mixed states*](https://arxiv.org/pdf/quant-ph/0411133), Section II, treat phase estimation on identical mixed qubits using the angular-momentum decomposition and covariant measurements. Hayashi, Liu and Yuan also use a spin decomposition in their [global noisy phase analysis](https://arxiv.org/pdf/2110.01844). These are foundations of the [noisy encoder](../science/noisy_encoder.md). The encoder pairs a spin sector with a register of consecutive lower charges. It needs control of many diagonal sums simultaneously because the shot must reproduce a chosen curve in expectation from one reported label.
+
+A phase measurement optimized for its own average loss does not by itself guarantee bounded probabilities after compensation for blur. We bound the spin harmonics, include the carry between the two charge registers and invert their joint response on a smooth trigonometric approximation. Jackson smoothing and Fourier convolution estimates are classical tools. The resulting sup norm bound ensures that the final categorical readout remains physical at the bandwidth used in the risk theorem.
+
 ## 3. Closely related project sources (pinned)
 
 The following links identify the exact versions compared. They document overlapping ingredients and different statements, not a claim that an external publication has endorsed the present result.
@@ -78,6 +92,6 @@ The following links identify the exact versions compared. They document overlapp
 
 ## 4. Claim hygiene
 
-The probability-polynomial restriction, Hellinger testing inequalities, classical multinomial dimension, local Heisenberg sensitivity, multiscale logical phase probes, and conventional phase-unwrapping principle are established ingredients. The claim made here is the sharp joint query-budget/repetition/alphabet law for the specifically delimited model, with the reliability packing argument and the matching nested fixed-alphabet measurement. It should not be advertised as a general limit on detectors with changing settings, continuous outputs, quantum memory across shots, or an arbitrary prior. Other resource models and growing-$`K`$ behavior require separate analysis.
+The probability-polynomial restriction, Hellinger testing inequalities, classical multinomial dimension, local Heisenberg sensitivity, multiscale logical phase probes, and conventional phase-unwrapping principle are established ingredients. The joint risk law uses reliable packing of nearly monotone arcs, together with the nested readout and an unequally spaced encoding for the regime close to the count limit. It should not be advertised as a general limit on detectors with changing settings, continuous outputs, quantum memory across shots, or an arbitrary prior. Other resource models and growing-$`K`$ behavior require separate analysis.
 
 Machine-readable bibliographic entries are in [references.bib](references.bib).

@@ -29,3 +29,16 @@ python3 verification/check_noise.py
 The checker evaluates the private phase randomization by summing binomial probabilities over X counts and conditional signs. At the worst allowed block visibility the 64-probe first coefficient is about 0.955574676. Two smaller examples with powers two and three test Fourier selection alone, below the probe count used to prove a uniform lower bound on the coefficient. In each case the script checks two shifted phases against the predicted harmonic with absolute tolerance 1e-11.
 
 It also checks 134 harmonic budgets including crossover cases, the dyadic full-output allocation, exact inversion and support reduction for a rank-three detector with four extreme columns and zeros, Hellinger contraction on a finite grid, and the probability margin for ranks three through ten. Success ends with `rank-three detector, support reduction and positivity checked`. The derivative and asymptotic claims rely on the [proof](../science/noisy_readout.md).
+
+## Full risk curve
+
+```bash
+python3 verification/check_risk.py
+```
+
+This standard-library script checks two parts of the [full risk proof](../science/risk.md).
+
+- **Grid traversal.** Five grids in dimensions two through six contain 17,408 vertices in total. The checks verify coverage, uniqueness, prescribed ends, elementary adjacency, contiguity of every aligned dyadic block and the transverse separation rule for parallel edges crossing a common gap. These are the discrete properties used in the [separated curve](../science/separated_curve.md).
+- **Spin measurement.** Three small examples use lower digit sizes 2, 4 and 7 with 3, 6 and 7 noisy spin probes, respectively. The code explicitly projects the product matrix onto the symmetric Dicke sector. Summing the joint matrix by total-charge difference checks every harmonic against the two-term [response formula](../science/noisy_encoder.md#the-joint-phase-measurement). A separate finite phase POVM calculation applies an inverse to two harmonics, forms three label probabilities and compares the resulting law at each of three phases with its intended value. The example uses only the maximum spin sector and includes every other sector through a baseline label. The theorem uses a wider set of spin sectors for a uniform probability bound.
+
+All grid checks are discrete. Floating-point checks use absolute tolerance $`10^{-12}`$, allowing for accumulation in the finite matrix and phase-grid sums. The last line is `Grid, harmonic response and label checks passed`. These examples test indexing, phase signs, normalization and label conversion. They do not certify the continuous geometric bounds, uniform stability of Fourier inversion or the asymptotic minimax theorem.

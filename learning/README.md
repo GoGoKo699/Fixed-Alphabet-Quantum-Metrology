@@ -1,6 +1,6 @@
 # Learning route
 
-The question is operational: if every quantum sensing block returns one of only a few outcome labels and the same block is repeated, how many repeats are needed to recover the precision of the high-frequency phase fringe across the whole phase interval?
+How far can extra phase calls improve the estimate when each repetition reports only one label? Start with a three-label detector. Follow its transition from coherent precision to an error limited by the label counts.
 
 Start with one selected educational anchor:
 
@@ -9,8 +9,9 @@ Start with one selected educational anchor:
 | Route | Purpose |
 |---|---|
 | [Source bridge](ANCHOR_BRIDGE.md) | Translate phase encoding and conventional local precision into the fixed-alphabet, worst-case task. |
-| [Worked example](WORKED_EXAMPLE.md) | See a three-outcome quantum block that separates two phases with identical high-frequency fringe signals. |
-| [30 milestones](MILESTONES.md) | Build the project from the background ideas to the converse and the construction. |
+| [Worked example](WORKED_EXAMPLE.md) | See how a three-outcome block separates two phases and how the optimal error depends on its budget. |
+| [30 milestones](MILESTONES.md) | Build the project from the background ideas to the full minimax error. |
 | [Model](../science/model.md), [converse](../science/converse.md), [construction](../science/construction.md), [noisy readout](../science/noisy_readout.md), [interpretation](../science/interpretation.md) | Read the authoritative scientific account and the exact proof scope. |
+| [Risk theorem](../science/risk.md), [geometry](../science/separated_curve.md), [encoder](../science/noisy_encoder.md) | Study the error before the repetition threshold and the experiment that achieves it. |
 
-The educational source supplies the standard foundations; the finite-alphabet theorem and its proof are specific to this project.
+The review supplies the interferometry foundations. The project develops the finite-alphabet argument and the measurement design.
