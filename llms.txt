@@ -1,18 +1,21 @@
 # Fixed-Alphabet Quantum Metrology
 
-> Find the number of independent identical shots needed to match full-output global phase precision on a fixed nonwrapping band. Each shot has at most n calls and sends one intended label through a fixed calibrated confusion matrix W. Only one visible report survives.
+> Determine optimal worst-case mean-square phase error at a fixed call budget per shot and a fixed repetition count. Each independently reset, identical shot emits one visible symbol. Designs may depend on both budgets.
 
-For independent hidden Gaussian phase errors of known standard deviation 0 <= sigma <= 1 per call, let M = min(n, sqrt(n)/sigma) with M = n at zero noise. The unrestricted minimax MSE is Theta(1/(M^2 R)). For fixed rank r = rank(W) >= 3, matching it requires and admits repetition order M^(2/(r-2)) log M. Rank two gives only Theta(1/R) risk. Rank one is uninformative. The ideal K-label result sets sigma = 0 and W = identity.
+With n elementary forward calls per shot, R shots, independent hidden Gaussian error of known standard deviation 0 <= sigma <= 1 on each call and a fixed calibrated detector W of rank r >= 3, define d = r-1, M = min(n,sqrt(n)/sigma) (M=n at zero noise), D = min(n,M sqrt(log(eR))). The risk is of order max{1/(M^2 R), [1+max(0,log(R^(d/2)/D))]^(d-1)/R^d}. Rank two gives order 1/R. Rank one gives no information. Ideal K-label readout uses W equal to identity and zero noise.
 
-## Scientific routes
+## Main questions
 
-- [Model and theorem](science/model.md) defines the ideal interval, records and query cost.
-- [Converse](science/converse.md) combines Hellinger excursions and reliable testing.
-- [Construction](science/construction.md) gives the nested curve, direct ideal POVM and decoder.
-- [Noisy theorem](science/noisy_readout.md) proves both derivative bounds, readout rank cases, harmonic synthesis, resource charges and the full-output benchmark.
-- [Interpretation](science/interpretation.md) distinguishes local sensitivity and global precision.
-- [Related work](references/RELATED_WORK.md) identifies inherited methods.
-- [Study](learning/README.md) links the [bridge](learning/ANCHOR_BRIDGE.md), [example](learning/WORKED_EXAMPLE.md) and [30 milestones](learning/MILESTONES.md).
-- [Verification](verification/README.md) describes python3 verification/check_construction.py and python3 verification/check_noise.py.
+- [Shot model](science/model.md) and [noise and rank](science/noisy_readout.md) define the access, costs and unrestricted-output benchmark.
+- [Complete risk theorem](science/risk.md) proves the error law by packing across monotone pieces and combining the two receiver regimes.
+- [Geometry](science/separated_curve.md) constructs a smooth curve with more space between expensive errors and bounds the risk of nearest-point decoding.
+- [One-label encoder](science/noisy_encoder.md) uses sine states or a joint charge and spin measurement with bounded Fourier inversion.
+- [Ideal converse](science/converse.md) and [nested measurement](science/construction.md) explain the simpler repetition threshold. With phase noise and readout confusion, [the rank theorem](science/noisy_readout.md) gives repetition order M^(2/(r-2)) log M for large M to retain full-output precision.
+- [Interpretation](science/interpretation.md) distinguishes losing coherent gain from exhausting the precision available from counts. [Related work](references/RELATED_WORK.md) identifies the inherited ingredients.
 
-The block benchmark differs from the coherent total-budget scale. Constants depend on fixed W. The claims exclude changing settings between shots, shared memory, a growing alphabet, uncalibrated or correlated noise and full-circle loss.
+## Study and reproduction
+
+- [Study](learning/README.md) links the [source bridge](learning/ANCHOR_BRIDGE.md), [example](learning/WORKED_EXAMPLE.md) and [30 milestones](learning/MILESTONES.md).
+- [Verification](verification/README.md) explains verification/check_construction.py, verification/check_noise.py and verification/check_risk.py. Run with Python 3.10 or later.
+
+The interval is a fixed compact band inside (0,pi). No settings, spin outcomes or other private data leave the shot. Constants depend on fixed W. Correlated errors, changing schedules, coherent intershot memory and a growing alphabet require separate analysis. The cost counts phase calls and repetitions. It does not bound readout synthesis or classical processing time.

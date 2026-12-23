@@ -34,7 +34,7 @@ Thus the experiment has a finite external readout interface; introducing a known
 Define the optimal global minimax risk at the given budgets by
 
 ```math
-\mathcal R_K(n,R;I)
+\mathrm{Risk}_K(n,R;I)
 =\inf_{\mathcal A,\widehat\varphi}
 \sup_{\varphi\in I}\mathbb E_\varphi[(\widehat\varphi(Y_1,\ldots,Y_R)-\varphi)^2],
 ```
@@ -56,7 +56,7 @@ This rate holds for all positive integers $`n,R`$. A standard sine-state probe a
 **Theorem 2 (binary readout).** With only two external outcomes per identical shot,
 
 ```math
-\mathcal R_2(n,R;I)=\Theta_I\!\left(\frac1R\right)
+\mathrm{Risk}_2(n,R;I)=\Theta_I\!\left(\frac1R\right)
 ```
 
 uniformly over all $`n,R\ge1`$. No increase in coherent block size can improve the uniform global rate of this binary interface. One ordinary single-qubit phase measurement attains the order.
@@ -95,4 +95,4 @@ The weaker condition $`n^2\lesssim_K R^{K-2}`$ comes from ordinary packing of di
 
 A multiscale GHZ construction attains the threshold with only the final $`K`$-valued record. It is a fixed detector, not a protocol that silently attaches a new random setting or multiple independent readouts to every label.
 
-This theorem determines the threshold for attaining the stated global benchmark. It does **not** establish the full optimal risk curve for intermediate repetition budgets, optimal leading constants, robustness to correlated phase noise or GHZ-preparation errors, or a result uniform in a growing alphabet size. An interval strictly inside $`(0,\pi)`$ ensures that the lowest-frequency cosine provides a calibrated monotone coordinate; other phase intervals can require a revised construction. The unrestricted-query formulation does not itself assert favorable wall-clock, connectivity, noise or hardware crossover costs.
+The [full minimax curve](risk.md) gives the error for every pair of budgets. In that theorem set $`W`$ to the identity and $`\sigma=0`$ to recover the ideal case here. The letter $`D`$ there denotes an effective bandwidth, while Theorem 3 above uses it for a fixed risk constant. The constants can depend on the chosen interval and alphabet. Correlated noise, GHZ-preparation errors and growing alphabets require separate models. The fixed interval inside $`(0,\pi)`$ supplies a calibrated monotone cosine coordinate. Query optimality alone provides no guarantee about wall-clock time or connectivity.

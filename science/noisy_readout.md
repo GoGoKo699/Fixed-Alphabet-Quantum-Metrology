@@ -28,7 +28,7 @@ Precisely, for $`r\ge3`$ and every fixed $`D\gt0`$, worst-case risk at most $`D/
 R\ge c_{I,W,D}\,M^{2/(r-2)}\log M.
 ```
 
-For $`R\ge C_{I,W}M^{2/(r-2)}\log M`$ an explicit shot and decoder attain risk at most $`D_{I,W}/(M^2R)`$. Both statements hold for all sufficiently large $`n`$, uniformly in the stated noise range. Constants can depend on the fixed detector, including the conditioning of readout inversion. This does not determine the whole risk curve below threshold.
+For $`R\ge C_{I,W}M^{2/(r-2)}\log M`$ an explicit shot and decoder attain risk at most $`D_{I,W}/(M^2R)`$. Both statements hold for all sufficiently large $`n`$, uniformly in the stated noise range. Constants can depend on the fixed detector, including the conditioning of readout inversion. For smaller repetition budgets the [full risk theorem](risk.md) quantifies the remaining error and gives a second scale for the number of calls that exhausts the useful precision of the label counts.
 
 At rank three, fixed positive phase noise changes the required repetition order from $`n^2\log n`$ to $`n\log n`$. The less demanding benchmark explains the reduction. The attainable risk at a given large repetition count has worsened from order $`1/(n^2R)`$ to order $`1/(nR)`$.
 

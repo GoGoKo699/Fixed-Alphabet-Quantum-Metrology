@@ -37,6 +37,21 @@ Independent phase errors act earlier. A long probe loses visibility exponentiall
 
 None of these changes is an error in other metrology protocols; they are precisely different resources. The theorem is a tradeoff for a specific interface, not a universal lower bound on all phase estimation.
 
+## Extra calls still help after the coherent gain ends
+
+Fix a rank-three detector and ideal phase calls. Consider increasing the call budget with a large repetition count already chosen. The [complete error law](risk.md) gives a simple comparison.
+
+| Calls per shot | Order of worst-case mean-square error |
+|---|---|
+| $`R^{1/3}`$ | $`R^{-5/3}`$ |
+| $`R^{2/3}`$ | $`(\log R)/R^2`$ |
+| $`R/\log R`$ | $`(\log\log R)/R^2`$ |
+| $`R`$ or more | $`1/R^2`$ |
+
+As the call budget increases, the risk eventually exceeds the full-output benchmark by an unbounded factor because resolving distant turns consumes statistical precision. When the budget grows further, a different design can put turns closer together wherever confusion has little cost. The logarithm then shrinks. Finally only the two independent probabilities in a three-label count record limit the order.
+
+With noisy calls the two scales of the [risk theorem](risk.md#statement) have a direct statistical interpretation. The slope of a likelihood is limited by the local precision scale $`M`$. A weak Fourier component can still become detectable after many repetitions. The [Gaussian attenuation argument](risk.md#only-finitely-many-turns-matter) and [bounded inversion](noisy_encoder.md) identify $`D`$ as the scale of harmonics useful for tracing many small turns. This does not give local information of order $`D^2`$. For fixed positive noise, rank three reaches its $`R^{-2}`$ limit at order $`R^2/\log(eR)`$ calls per shot.
+
 ## Remaining scientific questions
 
-The sharp repetition order leaves open the complete minimax risk at intermediate $`R`$, effective finite-size constants, full-circle constructions without a calibrated monotone coordinate, and robustness under unknown calibration, correlated noise or imperfect resets. A meaningful hardware extension would compare the cost of increasing the output interface with the additional interrogation time, repetition and control cost, while keeping the information recorded and charged explicit.
+The order bounds leave the leading constants and the resources required for a practical implementation open. An extension to uncertain detector calibration would need to track the effect of errors in the left inverse as independent columns approach linear dependence. Correlated errors, imperfect resets and a full periodic phase require additional analysis.

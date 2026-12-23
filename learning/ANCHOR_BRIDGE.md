@@ -71,4 +71,10 @@ For our Gaussian error, $`\eta=e^{-\sigma^2/2}`$. After $`a`$ independent calls 
 
 Detector confusion has a separate effect. A fixed matrix of rank $`r`$ confines visible laws to mixtures of at most $`r`$ columns at a time. The packing proof then uses dimension $`r-1`$. In the opposite direction a randomized experiment on short probes synthesizes a single harmonic, and inversion of independent columns recovers the coordinates from counts. These steps explain why both the scale and rank enter the repetition threshold.
 
-For the smallest nonbinary example, continue to the [worked example](WORKED_EXAMPLE.md); for the exact statements and proofs, follow the scientific pages above.
+## What repetition can reveal about a weak harmonic
+
+The dephasing discussion in the review motivates a useful distinction. A fast fringe may have too little contrast to contribute much local information. Even so, resolving a small difference between two turns of an otherwise useful curve only requires that difference to stand out against fluctuations of order $`1/\sqrt R`$. Thus the range of harmonics that helps with global disambiguation can depend on the number of repetitions.
+
+For the [full risk theorem](../science/risk.md), first identify the two scales $`M`$ and $`D`$. The former limits coherent gain. The latter comes from asking how far up the Fourier spectrum the repeated detector can see. Read the [geometric construction](../science/separated_curve.md) as a design for the spacing of observable probability vectors. The [encoder](../science/noisy_encoder.md) then returns to the review's measurement framework. A collective phase measurement is internal to one shot and its result is converted to just one intended symbol. The statistic used for this conversion stays bounded, which is what permits physical probabilities even after compensating for dephasing.
+
+For the smallest nonbinary case, continue to the [worked example](WORKED_EXAMPLE.md).

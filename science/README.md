@@ -1,11 +1,15 @@
 # Scientific route
 
-Read in order:
+Start with the [ideal shot model](model.md) and the [noisy channel and detector](noisy_readout.md#model-and-theorem). The shot design may depend on both budgets. The only external record is one visible label per independently reset shot.
 
-1. [Model and principal theorem](model.md) — define one identical fixed-alphabet shot and the global minimax benchmark.
-2. [Converse](converse.md) — use two-point testing, quantum query derivative bounds and sphere packing to derive the repetition obstruction.
-3. [Construction](construction.md) — realize a nested multiscale embedding with physical phase probes, a single finite-outcome POVM and an estimator.
-4. [Noisy calls and readout](noisy_readout.md) — derive the global benchmark under independent dephasing and prove the threshold with calibrated detector confusion.
-5. [Interpretation and boundaries](interpretation.md) — separate theorem, mechanism and model limitations.
+## What precision can the label counts support?
 
-The [verification route](../verification/README.md) checks finite examples; numerical tests support the implementation but do not replace the analytic bounds.
+1. The [full risk theorem](risk.md) gives both terms of the error, the testing and bandwidth converse, and the choice of experiment for each budget.
+2. The [separated curve](separated_curve.md) gives the geometry and the decoder near the best count-limited precision.
+3. The [bounded phase readout](noisy_encoder.md) realizes the needed coordinates with ideal or independently dephased calls.
+
+## When is the full-output precision attainable?
+
+The [ideal converse](converse.md) derives the repetition obstruction from two-point tests, amplitude derivatives and sphere packing. The [nested construction](construction.md) attains this threshold with a simpler measurement. The [noisy analysis](noisy_readout.md) adds the full-output benchmark under dephasing, the role of detector rank and the bounded synthesis of a harmonic used by the nested construction. These proofs also supply ingredients for the full risk theorem.
+
+The [interpretation](interpretation.md) connects the scales to physical choices. The [verification route](../verification/README.md) checks finite examples.

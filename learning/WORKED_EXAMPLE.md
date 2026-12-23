@@ -71,3 +71,17 @@ In the same ideal-call example suppose a calibrated detector flips labels 1 and 
 ```
 
 At $`p=1/4`$ the separation halves. At $`p=1/2`$ the two displayed endpoint laws coincide completely. The fixed experiment then fails on these two phases no matter how often it is repeated. An optimized sensor can still use the detector’s two distinct columns and attain risk of order $`1/R`$. This is the [rank-two case](../science/noisy_readout.md#why-rank-is-the-relevant-dimension).
+
+## Three labels with a fixed repetition budget
+
+Return to three ideal labels and ideal phase calls. Let $`R`$ grow and compare experiments designed for different numbers of calls. The [minimax theorem](../science/risk.md) gives the better precision achievable with an optimally designed shot at each budget. Its two lower bounds are
+
+```math
+\frac1{n^2R}
+\quad\text{and}\quad
+\frac{1+\log_+(R/n)}{R^2}
+```
+
+up to fixed factors, where $`\log_+(x)=\max(0,\log x)`$. At $`n=\lfloor R^{2/3}\rfloor`$ the first is of order $`R^{-7/3}`$. The second is larger, of order $`(\log R)/R^2`$. The count record and the need to identify turns now set the error. Increasing to $`n=R`$ removes this logarithmic factor. Taking still more calls cannot improve the order $`R^{-2}`$.
+
+The spiral above explains the need for separation. Reaching the final precision also requires changing the design. The [unequally spaced curve](../science/separated_curve.md) leaves extra room between parts associated with distant phases, while allowing portions associated with nearby phases to pass closer together.
