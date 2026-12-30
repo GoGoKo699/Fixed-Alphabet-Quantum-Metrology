@@ -45,3 +45,9 @@ The single educational anchor is the review by Demkowicz-Dobrzański, Jarzyna an
 | M30 | Which resource limits precision? | Derive the full risk order at three ideal labels, compare the two call scales, then find when fixed positive noise permits the same final precision. | M01–M29. Distinguish label dimension, phase visibility and call count under the identical-shot assumptions. | [Risk theorem](../science/risk.md), [interpretation](../science/interpretation.md), [example](WORKED_EXAMPLE.md). |
 
 The map gives a conceptual route to the result. The scientific pages contain the proofs and their quantitative assumptions.
+
+## Apply the final milestone
+
+Compare the phase pairs with and without a common shift of the detector columns. Show why a known doubly stochastic constraint forbids the shift and identify the step where the risk proof would need a new lower bound.
+
+[Compare with the derivation](../science/extension.md) · [Reproduce a finite case](../verification/check_extension.py)

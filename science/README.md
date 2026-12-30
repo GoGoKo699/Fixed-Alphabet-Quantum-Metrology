@@ -13,3 +13,7 @@ Start with the [ideal shot model](model.md) and the [noisy channel and detector]
 The [ideal converse](converse.md) derives the repetition obstruction from two-point tests, amplitude derivatives and sphere packing. The [nested construction](construction.md) attains this threshold with a simpler measurement. The [noisy analysis](noisy_readout.md) adds the full-output benchmark under dephasing, the role of detector rank and the bounded synthesis of a harmonic used by the nested construction. These proofs also supply ingredients for the full risk theorem.
 
 The [interpretation](interpretation.md) connects the scales to physical choices. The [verification route](../verification/README.md) checks finite examples.
+
+## [The price of learning the detector](extension.md)
+
+For one fixed signal circuit and full-dimensional uncertainty about a uniformly positive invertible detector, the minimax risk law replaces the repetition count by the smaller of the signal and calibration budgets.
