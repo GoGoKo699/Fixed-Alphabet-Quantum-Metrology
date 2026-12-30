@@ -19,3 +19,8 @@ With n elementary forward calls per shot, R shots, independent hidden Gaussian e
 - [Verification](verification/README.md) explains verification/check_construction.py, verification/check_noise.py and verification/check_risk.py. Run with Python 3.10 or later.
 
 The interval is a fixed compact band inside (0,pi). No settings, spin outcomes or other private data leave the shot. Constants depend on fixed W. Correlated errors, changing schedules, coherent intershot memory and a growing alphabet require separate analysis. The cost counts phase calls and repetitions. It does not bound readout synthesis or classical processing time.
+
+## The price of learning the detector
+
+- [Model and proof](science/extension.md) — For one fixed signal circuit and full-dimensional uncertainty about a uniformly positive invertible detector, the minimax risk law replaces the repetition count by the smaller of the signal and calibration budgets.
+- [Finite check](verification/check_extension.py)

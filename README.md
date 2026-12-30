@@ -13,6 +13,12 @@ where $`\log_+ x=\max(0,\log x)`$. This gives two different scales for the numbe
 
 A high-frequency fringe distinguishes nearby phases but repeats at distant ones. When the decoder confuses two parts of a fringe, the cost depends on how far apart the phases are. The optimal construction uses larger gaps between parts of the measurement curve whose confusion would be most expensive.
 
+## How much detector calibration is enough?
+
+If the same circuit must be fixed before calibration, infinitely many signal shots can still leave substantial phase uncertainty. For a uniformly invertible, positive detector with full-dimensional uncertainty, the entire risk formula uses the **smaller** of the signal and calibration budgets. A common shift of every detector column can make two phase signals identical.
+
+[Proof and assumptions](science/extension.md) · [Numerical check](verification/check_extension.py)
+
 ## The complete risk curve
 
 The unknown phase lies in a fixed nondegenerate compact interval inside $`(0,\pi)`$. Each independently reset shot uses the same experiment with at most $`n`$ elementary forward phase calls. A known, fixed confusion matrix $`W`$ converts one intended label into one visible report. Every shot counts. Only the $`R`$ reports reach the estimator.
