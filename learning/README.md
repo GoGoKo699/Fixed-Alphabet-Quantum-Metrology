@@ -15,3 +15,9 @@ Start with one selected educational anchor:
 | [Risk theorem](../science/risk.md), [geometry](../science/separated_curve.md), [encoder](../science/noisy_encoder.md) | Study the error before the repetition threshold and the experiment that achieves it. |
 
 The review supplies the interferometry foundations. The project develops the finite-alphabet argument and the measurement design.
+
+## Learning a phase with two uncalibrated binary settings
+
+Can the size of a fringe carry information even when its unknown gain cannot be estimated separately? Compare one, two and three repeated designs.
+
+[Starting result](../science/model.md) · [Solution](../science/two-settings.md) · [Finite example](../verification/check_two_settings.py)

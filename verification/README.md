@@ -46,3 +46,21 @@ All grid checks are discrete. Floating-point checks use absolute tolerance $`10^
 ## [The price of learning the detector](../science/extension.md)
 
 Run `python3 verification/check_extension.py` from the repository root with Python 3.11 and numpy. Successful execution ends without an assertion failure. The finite examples exercise the calculation under the assumptions on the linked page. The general conclusion uses the proof there.
+
+## Two settings
+
+[Proof](../science/two-settings.md) · [Script](check_two_settings.py)
+
+Constructs indistinguishable detector and phase pairs at separation proportional to the reciprocal call budget, using the proposed conjunction circuit.
+
+Run with Python 3.11 or later at the repository root, keeping assertions enabled.
+
+```bash
+python3 verification/check_two_settings.py
+```
+
+Expected output follows.
+
+```text
+Two-setting ambiguity checked at three call budgets
+```

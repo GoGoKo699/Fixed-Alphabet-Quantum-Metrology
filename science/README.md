@@ -17,3 +17,7 @@ The [interpretation](interpretation.md) connects the scales to physical choices.
 ## [The price of learning the detector](extension.md)
 
 For one fixed signal circuit and full-dimensional uncertainty about a uniformly positive invertible detector, the minimax risk law replaces the repetition count by the smaller of the signal and calibration budgets.
+
+## Learning a phase with two uncalibrated binary settings
+
+Two fixed binary settings with unknown common offset and contrast achieve minimax squared phase error of order 1/min(n,ln(eR))² for n ideal calls per shot and R repetitions per setting. [Proof](two-settings.md) · [Calculation](../verification/check_two_settings.py)

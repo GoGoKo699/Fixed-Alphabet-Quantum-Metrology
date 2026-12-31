@@ -72,6 +72,12 @@ python3 verification/check_noise.py
 python3 verification/check_risk.py
 ```
 
+## Learning a phase with two uncalibrated binary settings
+
+Two fixed binary settings with unknown common offset and contrast achieve minimax squared phase error of order 1/min(n,ln(eR))² for n ideal calls per shot and R repetitions per setting.
+
+[Proof and scope](science/two-settings.md) · [Reproduce the calculation](verification/README.md#two-settings)
+
 ## Purpose
 
 This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).
