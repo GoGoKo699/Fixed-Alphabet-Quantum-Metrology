@@ -96,3 +96,7 @@ The weaker condition $`n^2\lesssim_K R^{K-2}`$ comes from ordinary packing of di
 A multiscale GHZ construction attains the threshold with only the final $`K`$-valued record. It is a fixed detector, not a protocol that silently attaches a new random setting or multiple independent readouts to every label.
 
 The [full minimax curve](risk.md) gives the error for every pair of budgets. In that theorem set $`W`$ to the identity and $`\sigma=0`$ to recover the ideal case here. The letter $`D`$ there denotes an effective bandwidth, while Theorem 3 above uses it for a fixed risk constant. The constants can depend on the chosen interval and alphabet. Correlated noise, GHZ-preparation errors and growing alphabets require separate models. The fixed interval inside $`(0,\pi)`$ supplies a calibrated monotone cosine coordinate. Query optimality alone provides no guarantee about wall-clock time or connectivity.
+
+## Learning a phase with two uncalibrated binary settings
+
+Two fixed binary settings with unknown common offset and contrast achieve minimax squared phase error of order 1/min(n,ln(eR))² for n ideal calls per shot and R repetitions per setting. See the [derivation and assumptions](two-settings.md).

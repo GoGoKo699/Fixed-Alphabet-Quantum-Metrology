@@ -24,3 +24,8 @@ The interval is a fixed compact band inside (0,pi). No settings, spin outcomes o
 
 - [Model and proof](science/extension.md) — For one fixed signal circuit and full-dimensional uncertainty about a uniformly positive invertible detector, the minimax risk law replaces the repetition count by the smaller of the signal and calibration budgets.
 - [Finite check](verification/check_extension.py)
+
+## Learning a phase with two uncalibrated binary settings
+
+- [Argument and assumptions](science/two-settings.md) — Two fixed binary settings with unknown common offset and contrast achieve minimax squared phase error of order 1/min(n,ln(eR))² for n ideal calls per shot and R repetitions per setting.
+- [Finite example](verification/check_two_settings.py) — Constructs indistinguishable detector and phase pairs at separation proportional to the reciprocal call budget, using the proposed conjunction circuit.
